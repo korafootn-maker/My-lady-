@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#390b20">
+<title>Eternal Rose | A Gift For You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap');
+
+:root {
+  --bg:#190711;
+  --wine:#520e2b;
+  --rose:#e86b91;
+  --pink:#ffb4ca;
+  --gold:#e9c77b;
+  --white:#fff0f5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at top,#58132e 0%,#250a19 48%,#10040c 100%);
+  color:var(--white);
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp linear infinite;
+  opacity:0;
+  color:#ff9fba;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:.7}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:35px 20px;
+  position:relative;
+  z-index:2;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.screen.active{
+  display:flex;
+  animation:appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.gold{
+  color:var(--gold);
+}
+
+.small-title{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-bottom:20px;
+}
+
+h1{
+  font-family:'Amiri',serif;
+  font-size:clamp(35px,8vw,65px);
+  line-height:1.6;
+  color:#ffe0e9;
+  text-shadow:0 0 25px #f17a9a55;
+}
+
+.subtitle{
+  color:#e9b8ca;
+  line-height:2.2;
+  font-size:15px;
+  max-width:500px;
+  margin:15px auto 30px;
+}
+
+.card{
+  width:min(100%,440px);
+  padding:35px 25px;
+  border:1px solid #d8a76b66;
+  border-radius:25px;
+  background:linear-gradient(145deg,#ffffff0c,#ffffff04);
+  box-shadow:0 15px 70px #0007,inset 0 0 35px #ed8ba20a;
+  backdrop-filter:blur(15px);
+}
+
+.rose-icon{
+  font-size:65px;
+  margin-bottom:15px;
+  display:block;
+  filter:drop-shadow(0 0 15px #ff6c9a);
+  animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.12)}
+}
+
+input{
+  width:100%;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid #d99baf88;
+  background:#180711;
+  color:white;
+  font-size:20px;
+  text-align:center;
+  outline:none;
+  letter-spacing:8px;
+  margin:15px 0;
+}
+
+input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 15px #e9c77b33;
+}
+
+.btn{
+  border:none;
+  padding:13px 30px;
+  border-radius:50px;
+  background:linear-gradient(110deg,#a52d59,#ed779c);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  box-shadow:0 5px 25px #d64e7a44;
+  transition:.3s;
+  margin:7px;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #e86b9177;
+}
+
+.btn.gold-btn{
+  background:linear-gradient(110deg,#a87a35,#edcf8b);
+  color:#30111d;
+}
+
+.error{
+  color:#ff9bad;
+  font-size:13px;
+  margin-top:10px;
+  min-height:20px;
+}
+
+/* Main */
+
+.ornament{
+  color:var(--gold);
+  font-size:25px;
+  margin:20px;
+  letter-spacing:10px;
+}
+
+.main-title{
+  font-size:clamp(40px,10vw,75px);
+  background:linear-gradient(90deg,#f8c6d5,#f2d38f,#ff9ab9);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.divider{
+  width:150px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:25px auto;
+}
+
+.number{
+  font-family:serif;
+  font-size:65px;
+  color:var(--gold);
+  letter-spacing:5px;
+  text-shadow:0 0 30px #edcf8b66;
+}
+
+.section-text{
+  font-family:'Amiri',serif;
+  font-size:clamp(22px,5vw,30px);
+  line-height:2.1;
+  color:#ffe3ec;
+  max-width:650px;
+  margin:20px auto;
+}
+
+.navigation{
+  margin-top:30px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.nav-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#9d536c;
+}
+
+.nav-dot.active{
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+}
+
+/* Envelope */
+
+.envelope{
+  width:220px;
+  height:145px;
+  margin:40px auto;
+  background:#a8325c;
+  position:relative;
+  border-radius:5px;
+  cursor:pointer;
+  box-shadow:0 10px 35px #0008;
+}
+
+.envelope:before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:85px solid #ed83a5;
+  transform-origin:top;
+  transition:1s;
+  z-index:2;
+}
+
+.envelope.open:before{
+  transform:rotateX(180deg);
+}
+
+.envelope:after{
+  content:'♥';
+  position:absolute;
+  top:45px;
+  left:0;
+  width:100%;
+  font-size:40px;
+  color:var(--gold);
+  z-index:3;
+}
+
+.letter{
+  position:absolute;
+  width:90%;
+  height:110px;
+  background:#fff0e7;
+  color:#792344;
+  left:5%;
+  top:15px;
+  border-radius:5px;
+  transition:1s;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Amiri',serif;
+  font-size:20px;
+}
+
+.envelope.open .letter{
+  transform:translateY(-100px);
+}
+
+/* Gift */
+
+.gift-box{
+  font-size:110px;
+  cursor:pointer;
+  animation:bounce 2s infinite;
+  filter:drop-shadow(0 0 25px #ff8aaa55);
+}
+
+@keyframes bounce{
+  50%{transform:translateY(-15px)}
+}
+
+.gift-message{
+  display:none;
+  animation:appear 1s;
+}
+
+.gift-message.show{
+  display:block;
+}
+
+.quote{
+  font-family:'Amiri',serif;
+  font-size:24px;
+  line-height:2;
+  color:#ffe5ed;
+  border-right:2px solid var(--gold);
+  padding:10px 20px;
+  margin:20px 0;
+  text-align:right;
+}
+
+footer{
+  color:#bd8b9d;
+  font-size:12px;
+  margin-top:40px;
+}
+
+#music{
+  position:fixed;
+  left:15px;
+  bottom:15px;
+  z-index:10;
+  background:#6d1c3c;
+  color:white;
+  border:1px solid #e9c77b66;
+  border-radius:50%;
+  width:48px;
+  height:48px;
+  font-size:20px;
+}
+
+#toast{
+  position:fixed;
+  bottom:80px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#5a1734;
+  padding:12px 22px;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  display:none;
+  z-index:20;
+}
+
+@media(max-width:450px){
+  .card{padding:25px 18px}
+  .number{font-size:48px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<div id="toast"></div>
+
+<button id="music" onclick="toggleMusic()" title="الموسيقى">♫</button>
+
+<!-- PASSWORD -->
+
+<section class="screen active" id="s0">
+
+  <div class="card">
+    <span class="rose-icon">🌹</span>
+    <div class="small-title">A SPECIAL GIFT FOR SOMEONE SPECIAL</div>
+
+    <h1>هناك هدية<br>تنتظر صاحبتها...</h1>
+
+    <p class="subtitle">
+      ليست كل الهدايا تُغلّف بالورق،<br>
+      بعضها يُصنع بالكلمات والمشاعر.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="gold">أدخلي كلمة السر لفتح هديتك</p>
+
+    <input type="password" id="password"
+    placeholder="••••" maxlength="4"
+    inputmode="numeric"
+    onkeydown="if(event.key==='Enter')unlock()">
+
+    <button class="btn gold-btn" onclick="unlock()">
+      افتحي هديتك ✨
+    </button>
+
+    <div class="error" id="error"></div>
+  </div>
+
+  <footer>MADE WITH LOVE • 2027</footer>
+</section>
+
+
+<!-- WELCOME -->
+
+<section class="screen" id="s1">
+
+  <div class="small-title">CHAPTER ONE • 2027</div>
+
+  <div class="ornament">✧ ❀ ✧</div>
+
+  <h1 class="main-title">إلى أجمل صدفة</h1>
+
+  <p class="subtitle">
+    إلى أجمل فتاة صادفتها في عام 2026...
+    <br>
+    هذه المساحة الصغيرة خُلقت لتكون لكِ وحدك.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="number">2027</div>
+
+  <p class="section-text">
+    عام جديد، وأمنيات كثيرة،
+    وأول أمنياتي أن يكون عامكِ أجمل مما تتخيلين.
+  </p>
+
+  <button class="btn" onclick="go(2)">
+    تابعي المفاجأة ←
+  </button>
+
+</section>
+
+
+<!-- ENVELOPE -->
+
+<section class="screen" id="s2">
+
+  <div class="small-title">CHAPTER TWO • A LETTER</div>
+
+  <h1>رسالة صغيرة لكِ</h1>
+
+  <p class="subtitle">اضغطي على الظرف لفتح رسالتكِ</p>
+
+  <div class="envelope" id="env" onclick="openLetter()">
+    <div class="letter">إلى صاحبة الأثر الجميل ♥</div>
+  </div>
+
+  <p class="section-text" id="letterText" style="display:none">
+    بعض الأشخاص لا يحتاجون إلى سنوات طويلة
+    ليتركوا أثراً جميلاً...
+    يكفي حضورهم ليصبح للوقت معنى مختلف.
+    <br><br>
+    وأنتِ كنتِ واحدة من أجمل الصدف التي حملها
+    لي عام 2026.
+  </p>
+
+  <button class="btn" onclick="go(3)">
+    هناك المزيد ♥
+  </button>
+
+</section>
+
+
+<!-- WISHES -->
+
+<section class="screen" id="s3">
+
+  <div class="small-title">CHAPTER THREE • MY WISHES</div>
+
+  <span class="rose-icon">🌷</span>
+
+  <h1>أمنية من القلب</h1>
+
+  <div class="divider"></div>
+
+  <p class="section-text">
+    أتمنى لكِ عمراً طويلاً مديداً،
+    وأياماً لا تعرف الحزن،
+    وضحكات لا تنطفئ،
+    وقلباً لا يمسه إلا الفرح.
+    <br><br>
+    أتمنى أن تظلي بخير في كل عام،
+    وأن تحققي كل ما تمنّاه قلبكِ،
+    وأن تكون الحياة معكِ كريمة
+    بقدر جمال روحكِ.
+  </p>
+
+  <button class="btn" onclick="go(4)">
+    افتحي المفاجأة 🎁
+  </button>
+
+</section>
+
+
+<!-- GIFT -->
+
+<section class="screen" id="s4">
+
+  <div class="small-title">CHAPTER FOUR • A LITTLE SURPRISE</div>
+
+  <h1>هذه هديتكِ الأخيرة</h1>
+
+  <p class="subtitle">اضغطي على الصندوق... ربما يخفي أمنية.</p>
+
+  <div class="gift-box" onclick="revealGift()">🎁</div>
+
+  <div class="gift-message" id="giftMessage">
+
+    <div class="ornament">✧ ♥ ✧</div>
+
+    <h1>أنتِ تستحقين الجمال</h1>
+
+    <p class="section-text">
+      لو كان بإمكاني إهداؤكِ شيئاً يتجاوز الكلمات،
+      لأهديتكِ أعواماً طويلة من السعادة،
+      وأياماً مليئة بالأشياء التي تحبينها،
+      وراحة لا تغادر قلبكِ أبداً.
+    </p>
+
+    <div class="number">∞</div>
+
+    <p class="gold">لأمنيات لا تنتهي...</p>
+
+  </div>
+
+  <button class="btn" onclick="go(5)">
+    الكلمة الأخيرة ♥
+  </button>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="screen" id="s5">
+
+  <div class="small-title">ETERNAL ROSE • FOREVER</div>
+
+  <div class="ornament">❀ ✧ ❀</div>
+
+  <h1 class="main-title">كل عام وأنتِ بخير</h1>
+
+  <div class="divider"></div>
+
+  <p class="section-text">
+    شكراً لأنكِ كنتِ واحدة من أجمل تفاصيل
+    هذا العام.
+    <br><br>
+    أتمنى أن تطول بكِ الحياة حتى تري
+    كل الأحلام التي خبأتِها في قلبكِ حقيقة،
+    وأن تمر عليكِ السنوات وأنتِ في أتم الصحة
+    والسعادة والرضا.
+    <br><br>
+    لا تنسي أبداً أنكِ تستحقين حياة جميلة،
+    تشبه جمال روحكِ.
+  </p>
+
+  <div class="ornament">♥</div>
+
+  <h1 style="font-size:35px">إلى لقاء أجمل في كل عام</h1>
+
+  <p class="subtitle">
+    Happy New Year 2027
+  </p>
+
+  <button class="btn gold-btn" onclick="celebrate()">
+    احتفلي بعامكِ الجديد ✨
+  </button>
+
+  <button class="btn" onclick="go(1)">
+    عيشي الهدية من جديد ↻
+  </button>
+
+  <footer>
+    A GIFT CREATED WITH LOVE • 2027
+  </footer>
+
+</section>
+
+
+<script>
+
+// Navigation
+
+let current=0;
+
+function go(n){
+  document.getElementById('s'+current).classList.remove('active');
+  current=n;
+  document.getElementById('s'+current).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===5)celebrate();
+}
+
+// Password
+
+function unlock(){
+  const pass=document.getElementById('password').value;
+
+  if(pass==='2027'){
+    document.getElementById('error').textContent='';
+    go(1);
+    celebrate();
+  }else{
+    document.getElementById('error').textContent=
+    'هممم... يبدو أن المفتاح غير صحيح، حاولي مجدداً ♥';
+    document.getElementById('password').value='';
+  }
+}
+
+// Envelope
+
+function openLetter(){
+  const env=document.getElementById('env');
+  env.classList.toggle('open');
+
+  document.getElementById('letterText').style.display='block';
+}
+
+// Gift
+
+function revealGift(){
+  document.getElementById('giftMessage').classList.add('show');
+  celebrate();
+}
+
+// Floating particles
+
+const particles=document.getElementById('particles');
+
+function createParticle(){
+  const p=document.createElement('span');
+  p.className='particle';
+
+  const symbols=['✧','♥','❀','✦','🌸','♡'];
+
+  p.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+  p.style.left=Math.random()*100+'%';
+  p.style.fontSize=(12+Math.random()*20)+'px';
+  p.style.animationDuration=(8+Math.random()*12)+'s';
+
+  particles.appendChild(p);
+
+  setTimeout(()=>p.remove(),20000);
+}
+
+setInterval(createParticle,450);
+
+// Celebration
+
+function celebrate(){
+
+  const symbols=['💗','✨','🌹','💖','⭐','🌸'];
+
+  for(let i=0;i<55;i++){
+
+    const el=document.createElement('div');
+
+    el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.position='fixed';
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-30px';
+    el.style.zIndex='100';
+    el.style.fontSize=(15+Math.random()*20)+'px';
+    el.style.pointerEvents='none';
+
+    document.body.appendChild(el);
+
+    const duration=2000+Math.random()*3000;
+
+    el.animate([
+      {transform:'translateY(0) rotate(0)',opacity:1},
+      {transform:`translateY(${window.innerHeight+100}px) rotate(720deg)`,opacity:0}
+    ],{
+      duration:duration,
+      easing:'ease-in'
+    });
+
+    setTimeout(()=>el.remove(),duration);
+  }
+}
+
+// Music using Web Audio
+
+let audioCtx=null;
+let musicTimer=null;
+let musicOn=false;
+let note=0;
+
+function toggleMusic(){
+
+  if(musicOn){
+    clearInterval(musicTimer);
+    musicOn=false;
+    document.getElementById('music').innerHTML='♫';
+    return;
+  }
+
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+
+    const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,659.25];
+
+    musicTimer=setInterval(()=>{
+
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+
+      osc.type='sine';
+      osc.frequency.value=melody[note%melody.length];
+
+      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06,audioCtx.currentTime+0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime+0.85);
+
+      note++;
+
+    },650);
+
+    musicOn=true;
+    document.getElementById('music').innerHTML='♫';
+
+  }catch(e){
+    showToast('تعذر تشغيل الموسيقى في هذا المتصفح');
+  }
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+
+</script>
+
+</body>
+</html>
